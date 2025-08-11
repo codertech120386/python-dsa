@@ -1,0 +1,25 @@
+class ListNode:
+    def __init__(self, val=0, nxt=None):
+        self.val = val
+        self.next = nxt
+
+    def __str__(self):
+        return f"val is {self.val}"
+
+
+def create_nodes_list(val_list):
+    nodes_list = []
+
+    for val in val_list:
+        node = ListNode(val)
+        if len(nodes_list):
+            nodes_list[-1].next = node
+            nodes_list.append(node)
+        else:
+            nodes_list.append(node)
+
+    return nodes_list[0]
+
+
+h = [1, 2, 3, 4, 5]
+h_list = create_nodes_list(h)

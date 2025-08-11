@@ -1,0 +1,34 @@
+import heapq
+from collections import Counter, deque
+from typing import List
+
+
+class Solution(object):
+    @staticmethod
+    def task_scheduler(tasks: List[str], n: int) -> int:
+        count = Counter(tasks)
+        max_heap = [-cnt for cnt in count.values()]
+        heapq.heapify(max_heap)
+
+        time = 0
+        q = deque()
+
+        while max_heap or q:
+            time += 1
+            if max_heap:
+                cnt = 1 + heapq.heappop(max_heap)
+                if cnt:
+                    q.append([cnt, time + n])
+            if q and q[0][1] == time:
+                heapq.heappush(max_heap, q.popleft()[0])
+
+        return time
+
+
+s = ["B", "C", "D", "A", "A", "A", "A", "G"]
+quota = 1
+# s = ["A", "A", "A", "B", "B", "B"]
+# quota = 2
+# s = ["A", "A"]
+# quota = 2
+print(Solution.task_scheduler(s, quota))
